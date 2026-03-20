@@ -1,0 +1,191 @@
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive Calculator</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 20px;
+      }
+
+      .calculator {
+        background-color: #222;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        width: 320px;
+        overflow: hidden;
+      }
+
+      .display {
+        background-color: #333;
+        color: white;
+        text-align: right;
+        padding: 20px;
+        font-size: 2.5rem;
+        height: 120px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .display::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background-color: #666;
+      }
+
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background-color: #333;
+      }
+
+      button {
+        border: none;
+        background-color: #444;
+        color: white;
+        font-size: 1.5rem;
+        padding: 20px;
+        cursor: pointer;
+        transition: all 0.2s;
+        outline: none;
+      }
+
+      button:hover {
+        background-color: #555;
+      }
+
+      .operator {
+        background-color: #ff9500;
+        color: white;
+      }
+
+      .operator:hover {
+        background-color: #ffaa33;
+      }
+
+      .equals {
+        background-color: #4caf50;
+      }
+
+      .equals:hover {
+        background-color: #5eb85e;
+      }
+
+      .clear {
+        background-color: #f44336;
+      }
+
+      .clear:hover {
+        background-color: #ff5252;
+      }
+
+      .zero {
+        grid-column: span 2;
+      }
+
+      @media (max-width: 400px) {
+        .calculator {
+          width: 100%;
+          max-width: 320px;
+        }
+
+        button {
+          padding: 15px;
+          font-size: 1.3rem;
+        }
+
+        .display {
+          font-size: 2rem;
+          height: 100px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <div class="display" id="display">0</div>
+      <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button class="operator" onclick="appendToDisplay('÷')">÷</button>
+        <button class="operator" onclick="appendToDisplay('*')">×</button>
+        <button class="operator" onclick="appendToDisplay('(')">(</button>
+
+        <button onclick="appendToDisplay('7')">7</button>
+        <button onclick="appendToDisplay('8')">8</button>
+        <button onclick="appendToDisplay('9')">9</button>
+        <button class="operator" onclick="appendToDisplay('%')">%</button>
+
+        <button onclick="appendToDisplay('4')">4</button>
+        <button onclick="appendToDisplay('5')">5</button>
+        <button onclick="appendToDisplay('6')">6</button>
+        <button class="operator" onclick="appendToDisplay('-')">-</button>
+
+        <button onclick="appendToDisplay('1')">1</button>
+        <button onclick="appendToDisplay('2')">2</button>
+        <button onclick="appendToDisplay('3')">3</button>
+        <button class="operator" onclick="appendToDisplay('+')">+</button>
+
+        <button class="zero" onclick="appendToDisplay('0')">0</button>
+        <button onclick="appendToDisplay('.')">.</button>
+        <button class="equals" onclick="calculate()">=</button>
+      </div>
+    </div>
+
+    <script>
+      let displayValue = "0";
+
+      function updateDisplay() {
+        document.getElementById("display").innerText = displayValue;
+      }
+
+      function appendToDisplay(value) {
+        if (displayValue === "0" && value !== ".") {
+          displayValue = value;
+        } else {
+          displayValue += value;
+        }
+        updateDisplay();
+      }
+
+      function clearDisplay() {
+        displayValue = "0";
+        updateDisplay();
+      }
+
+      function calculate() {
+        try {
+          // Replace ÷ with / and × with * for JavaScript
+          let expression = displayValue.replace(/÷/g, "/").replace(/×/g, "*").replace(/%/g, "/100");
+
+          // Evaluate the expression safely
+          displayValue = eval(expression).toString();
+          updateDisplay();
+        } catch (error) {
+          displayValue = "Error";
+          updateDisplay();
+        }
+      }
+    </script>
+  </body>
+</html>
+``` ip_1 = "192.168.68.50" model_1 = "ollama/deepseek-r1:8b" ip_2 = "192.168.68.50" model_2 =
+"ollama/gemma3:4b"

@@ -1,0 +1,200 @@
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Simple Calculator</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        background-color: #f0f2f5;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      #display {
+        width: 100%;
+        max-width: 300px;
+        padding: 20px;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        font-size: 24px;
+        text-align: right;
+        margin-bottom: 10px;
+      }
+
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+        padding: 10px;
+      }
+
+      .row {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 10px;
+      }
+
+      button {
+        background-color: #e0e0e0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        padding: 12px;
+        font-size: 18px;
+        cursor: pointer;
+        transition:
+          background-color 0.2s,
+          transform 0.2s;
+        box-shadow: inset 0px 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      button:hover {
+        background-color: #d0d0d0;
+        transform: scale(1.05);
+      }
+
+      button:active {
+        background-color: #c0c0c0;
+        transform: scale(0.95);
+        box-shadow: none;
+      }
+
+      button.operator {
+        background-color: #ffcc80;
+      }
+
+      button.operator:hover {
+        background-color: #ffab40;
+      }
+
+      button.clear {
+        background-color: #f44336;
+      }
+
+      button.clear:hover {
+        background-color: #d32f2f;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="display"></div>
+    <div class="buttons">
+      <div class="row">
+        <button data-value="7">7</button>
+        <button data-value="8">8</button>
+        <button data-value="9">9</button>
+        <button data-value="/">/</button>
+      </div>
+      <div class="row">
+        <button data-value="4">4</button>
+        <button data-value="5">5</button>
+        <button data-value="6">6</button>
+        <button data-value="*">*</button>
+      </div>
+      <div class="row">
+        <button data-value="1">1</button>
+        <button data-value="2">2</button>
+        <button data-value="3">3</button>
+        <button data-value="-">-</button>
+      </div>
+      <div class="row">
+        <button data-value="0">0</button>
+        <button data-value="C">C</button>
+        <button data-value="=">=</button>
+        <button data-value="+">+</button>
+      </div>
+    </div>
+
+    <script>
+      document.querySelectorAll(".buttons button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const value = button.getAttribute("data-value");
+
+          if (value === "C") {
+            clear();
+          } else if (value === "=") {
+            calculate();
+          } else if (["+", "-", "*", "/"].includes(value)) {
+            handleOperator(value);
+          } else {
+            handleNumber(value);
+          }
+        });
+      });
+
+      let currentInput = "";
+      let previousInput = "";
+      let operator = null;
+
+      function handleNumber(value) {
+        currentInput += value;
+        updateDisplay();
+      }
+
+      function handleOperator(value) {
+        if (previousInput && operator) {
+          previousInput = calculate(previousInput, currentInput, operator);
+          operator = value;
+          currentInput = "";
+          updateDisplay();
+        } else {
+          previousInput = currentInput;
+          operator = value;
+          currentInput = "";
+          updateDisplay();
+        }
+      }
+
+      function calculate(a, b, op) {
+        let result;
+        switch (op) {
+          case "+":
+            result = parseFloat(a) + parseFloat(b);
+            break;
+          case "-":
+            result = parseFloat(a) - parseFloat(b);
+            break;
+          case "*":
+            result = parseFloat(a) * parseFloat(b);
+            break;
+          case "/":
+            result = parseFloat(a) / parseFloat(b);
+            break;
+          default:
+            result = "";
+        }
+        return result.toString();
+      }
+
+      function calculate() {
+        if (previousInput && operator && currentInput) {
+          const result = calculate(previousInput, currentInput, operator);
+          previousInput = result;
+          currentInput = "";
+          operator = null;
+          updateDisplay();
+        }
+      }
+
+      function clear() {
+        currentInput = "";
+        previousInput = "";
+        operator = null;
+        updateDisplay();
+      }
+
+      function updateDisplay() {
+        document.getElementById("display").textContent = currentInput || previousInput + operator;
+      }
+    </script>
+  </body>
+</html>
+``` ip_1 = "192.168.68.50" model_1 = "ollama/qwen3:8b" ip_2 = "192.168.68.50" model_2 =
+"ollama/gemma3:4b"

@@ -1,0 +1,9 @@
+python3.12 -m venv venv
+
+source venv/bin/activate
+
+exit venv: deactivate
+
+python3 -m pip install crewai litellm
+
+python3 crew_app.py

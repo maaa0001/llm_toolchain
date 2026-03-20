@@ -1,0 +1,104 @@
+Here is the complete code including the expected styling for a modern iOS or Android calculator:
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Basic Calculator</title>
+    <style>
+      /* Add CSS here */
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f0f0f0;
+      }
+      #display {
+        width: 200px;
+        height: 40px;
+        font-size: 24px;
+        font-weight: bold;
+        text-align: right;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+      }
+      .button {
+        font-size: 18px;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        background-color: #f2f2f2;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      .button:hover {
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="display">0</div>
+    <div class="buttons">
+      <div class="row">
+        <button class="button" data-value="7">7</button>
+        <button class="button" data-value="8">8</button>
+        <button class="button" data-value="9">9</button>
+        <button class="button" data-value="/">/</button>
+      </div>
+      <div class="row">
+        <button class="button" data-value="4">4</button>
+        <button class="button" data-value="5">5</button>
+        <button class="button" data-value="6">6</button>
+        <button class="button" data-value="*">*</button>
+      </div>
+      <div class="row">
+        <button class="button" data-value="1">1</button>
+        <button class="button" data-value="2">2</button>
+        <button class="button" data-value="3">3</button>
+        <button class="button" data-value="-">-</button>
+      </div>
+      <div class="row">
+        <button class="button" data-value="0">0</button>
+        <button class="button" data-value="+">+</button>
+        <button class="button" data-value="=">=</button>
+        <button class="button" data-value="clear">C</button>
+      </div>
+    </div>
+
+    <script>
+      document.querySelectorAll(".button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const value = button.getAttribute("data-value");
+          const display = document.getElementById("display");
+
+          if (value === "clear") {
+            display.textContent = "";
+          } else if (value === "=") {
+            try {
+              display.textContent = eval(display.textContent);
+            } catch (e) {
+              display.textContent = "Error";
+            }
+          } else {
+            if (display.textContent === "0") {
+              display.textContent = value;
+            } else {
+              display.textContent += value;
+            }
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
+``` This code includes a basic styling for the calculator using CSS, with modern design elements
+such as rounded corners, hover effects, and subtle shadows. ip_1 = "192.168.68.50" model_1 =
+"ollama/qwen3:8b" ip_2 = "192.168.68.50" model_2 = "ollama/llama3:latest"

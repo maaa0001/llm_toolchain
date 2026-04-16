@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CrewAI Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Font Awesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <div class="brand"><i class="fa-solid fa-robot"></i> CrewAI Studio</div>
+
+        <div class="control-panel">
+          <label for="promptInput">Project Brief</label>
+          <textarea
+            id="promptInput"
+            placeholder="Describe the web app you want the crew to build..."
+          ></textarea>
+          <button id="runBtn"><i class="fa-solid fa-play"></i> Run Toolchain</button>
+        </div>
+
+        <div class="status-board">
+          <h3>Agent Status</h3>
+          <ul id="agentList">
+            <!-- Agents will be populated here via JS or static HTML -->
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Right Main Area -->
+      <main class="main-area">
+        <div class="view-toggle">
+          <button class="toggle-btn active" data-view="preview">Live Preview</button>
+          <button class="toggle-btn" data-view="code">Source Code</button>
+        </div>
+
+        <div class="content-wrapper">
+          <!-- Live Preview Iframe -->
+          <iframe id="livePreview" title="Live Preview"></iframe>
+
+          <!-- Source Code View -->
+          <div id="codeContainer" class="hidden">
+            <pre><code id="sourceCode"></code></pre>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
